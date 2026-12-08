@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #0a0b0e;
+  --bg-surface-1: #0f1115;
+  --bg-surface-2: #15181f;
+  --bg-surface-3: #1c202a;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent: #5e6ad2;
+  --accent-hover: #6c77e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+@keyframes aiBarPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(94, 106, 210, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(94, 106, 210, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(94, 106, 210, 0);
+  }
+}
+
+.ai-bar-pulse {
+  animation: aiBarPulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-bar-pulse {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
